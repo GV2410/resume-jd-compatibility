@@ -97,7 +97,7 @@ The analysis plan was written and time-stamped before any Study 1 result was com
 
 **Reference ranking.** For each CV, the two annotators' ranks of the five vacancies are averaged. Following the dataset authors' averaging procedure, array position *k* is read as vacancy *k*'s rank, with repeated values treated as ties; the alternative reading (arrays list vacancies best-first) is a sensitivity analysis.
 
-**Unit of analysis.** Metrics are computed within each CV over its five vacancies and averaged across CVs, so CV-level differences (length, seniority) cannot inflate agreement. The primary metric is mean within-CV Spearman ρ; secondary metrics are nDCG@3 [19] with gain 6 − (mean rank), and top-1 agreement. Confidence intervals are percentile bootstraps over CVs [17] (2,000 resamples).
+**Unit of analysis.** Metrics are computed within each CV over its five vacancies and averaged across eligible CVs, so CV-level differences (length, seniority) cannot inflate agreement. For the primary consensus-based rank metrics, 29 CVs are eligible: CV 5 has a constant mean-rank vector because the annotators gave exactly opposite rankings, so its within-CV Spearman correlation is undefined. The alternative label-reading sensitivity analysis reports 30 CVs. The primary metric is mean within-CV Spearman ρ; secondary metrics are nDCG@3 [19] with gain 6 − (mean rank), and top-1 agreement. Confidence intervals are percentile bootstraps over the applicable CVs [17] (2,000 resamples).
 
 **Controls.** The *vacancy prior* scores each vacancy by its mean human rank on the other 29 CVs; it uses no CV content, so a scorer that does not beat it has not shown resume-specific matching. The *inter-annotator* reference is the within-CV Spearman correlation between the two annotators.
 
@@ -105,7 +105,7 @@ The analysis plan was written and time-stamped before any Study 1 result was com
 
 ## 3.8 Supervised models and split schemes
 
-Nested feature sets M0 (keyword coverage) → M1 (+TF-IDF) → M2 (+whole-document SBERT) → M3 (+requirement-level SBERT, replacing M2's additions) → M4 (+experience, education, structure) were pre-specified. The binary target is 1 when the consensus rank places the vacancy in the CV's top two. Models are L2-regularised logistic regression (C = 1) and random forests (500 trees, minimum leaf size 5) [22] within scikit-learn pipelines [20], with median imputation, missing-value indicators and standardisation fitted on training folds only.
+Nested feature sets M0 (keyword coverage) → M1 (+TF-IDF) → M2 (+whole-document SBERT) → M3 (+requirement-level SBERT, replacing M2's additions) → M4 (+experience, education, structure) were pre-specified. The binary target is 1 when the consensus rank places the vacancy in the CV's top two. This supervised task retains all 30 CVs and 150 pairs: CV 5's constant consensus ranking still defines valid labels (all five vacancies are non-top-two), even though it is excluded from within-CV rank correlations. Models are L2-regularised logistic regression (C = 1) and random forests (500 trees, minimum leaf size 5) [22] within scikit-learn pipelines [20], with median imputation, missing-value indicators and standardisation fitted on training folds only.
 
 The pre-specified scheme is **doubly held out**: for each of five CV folds and each vacancy *v*, a model is trained on pairs whose CV is outside the fold *and* whose vacancy is not *v*, then predicts the fold's pairs with vacancy *v*. As an exploratory comparison (logged before results), the M4 logistic model is also evaluated under a naive random pair split and a CV-grouped split.
 
@@ -129,7 +129,7 @@ Experiments ran on CPU (Python 3.12.3, NumPy 2.4.4, pandas 3.0.2, scikit-learn 1
 
 ## 6.1 Data and diagnostics
 
-The dataset contains 65 CVs and five US software-developer vacancies; 30 CVs have rankings from both annotators, giving 150 labelled pairs. Two of annotator 1's 30 arrays are not permutations (CVs 9 and 28), so they contain ties under the primary reading and are dropped under the alternative. For CV 5 the annotators gave exactly opposite rankings, so the consensus is constant and uninformative; consensus-based metrics therefore use 29 CVs.
+The dataset contains 65 CVs and five US software-developer vacancies; 30 CVs have rankings from both annotators, giving 150 labelled pairs. Two of annotator 1's 30 arrays are not permutations (CVs 9 and 28), so they contain ties under the primary reading and are dropped under the alternative. For CV 5 the annotators gave exactly opposite rankings, so the consensus is constant and uninformative. It is excluded from consensus-based within-CV rank correlations, which therefore use 29 CVs and 145 pairs; it remains in the supervised top-two classification task, where its five labels are all non-top-two.
 
 Documents are long relative to the encoder's limit (Fig. 1): median CV length is 516 word pieces (maximum 1,182), 92% of CVs exceed 256, and all five vacancies do (415–1,092). Each vacancy is stored as a single line, so its section headers appear mid-line; the JD parser left 57–71% of vacancy sentences unassigned and used 5–11 requirement units per vacancy. Section headers were detected for experience in 69% of CVs, education in 75% and skills in 54% (detection rates; accuracy requires the gold set of Study 2).
 
@@ -182,7 +182,7 @@ All four confirmatory differences were significant after Holm correction (Table 
 
 Under the pre-specified doubly held-out scheme, no model exceeded chance (Table 4): the best logistic model (M1) reached ρ = 0.03 and AUC = 0.52, and the full model M4 was below chance (ρ = −0.26, 95% CI −0.40 to −0.10; AUC = 0.41). Random forests were worse throughout. The same M4 logistic model looked useful when the vacancy was allowed into training: ρ = 0.33 under a random pair split and 0.34 under a CV-grouped split (Table 5). Grouping by CV — the usual safeguard — did not remove the optimism, because the leakage runs through the vacancy dimension.
 
-**Table 4.** Supervised models, doubly held out (target: consensus top two of five; 30 CVs).
+**Table 4.** Supervised models, doubly held out (target: consensus top two of five; all 30 CVs / 150 pairs; CV 5 has five non-top-two labels).
 
 | Features | LR ρ (95% CI) | LR AUC | RF ρ | RF AUC |
 |---|---|---|---|---|
