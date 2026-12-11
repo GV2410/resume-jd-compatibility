@@ -33,66 +33,92 @@ The goal is not simply to produce a high matching score. It is to understand wha
 
 ## Repository structure
 
-The repository is organised by responsibility so that the research, application, experiments and supporting material are easy to find.
+The repository is grouped by the role each part plays in the research workflow.
 
 ```text
 resume-jd-compatibility/
 │
-├── README.md                    # Project overview and navigation
-├── LICENSE                      # Project licence
-├── requirements.txt             # Python dependencies
-├── requirements-lock.txt        # Pinned dependency versions
-├── Dockerfile                   # Container configuration
-├── render.yaml                  # Deployment configuration
-├── .gitignore                   # Files excluded from version control
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── requirements-lock.txt
+├── Dockerfile
+├── render.yaml
+├── .gitignore
+├── .dockerignore
 │
-├── paper/                       # Research design and manuscript
+├── .github/
+│   └── workflows/
+│       └── tests.yml              # Automated test workflow
+│
+├── .streamlit/
+│   ├── config.toml                # Streamlit configuration
+│   └── secrets.toml.example       # Example secrets configuration
+│
+├── paper/                         # Research and methodology
 │   ├── 00_research_design.md
-│   ├── paper_draft.md
-│   ├── paper_draft.docx
+│   ├── annotation_guidelines.md
 │   ├── decision_log.md
-│   └── annotation_guidelines.md
+│   ├── paper_draft.md
+│   └── paper_draft.docx
 │
-├── docs/                        # Product, model and design documentation
-│   ├── PRODUCT_DOCUMENTATION.md
-│   ├── MODEL_AND_TRAINING.md
-│   ├── UX_AUDIT.md
+├── docs/                          # Product and technical documentation
 │   ├── DESIGN_DIRECTION.md
+│   ├── MODEL_AND_TRAINING.md
+│   ├── PRODUCT_DOCUMENTATION.md
+│   ├── UX_AUDIT.md
 │   └── archive/
 │
-├── src/                         # Core research and matching logic
+├── src/                           # Core implementation
 │   ├── parsing and preprocessing
 │   ├── skill extraction and normalization
-│   ├── lexical and semantic matching
-│   ├── evaluation and explainability
-│   └── recommendations and reporting
+│   ├── matching, evaluation and explainability
+│   └── reporting and recommendations
 │
-├── app/                         # Streamlit application
+├── app/                           # Streamlit application
 │   ├── app.py
-│   ├── views.py
 │   ├── components.py
-│   └── tokens.py
+│   ├── tokens.py
+│   └── views.py
 │
-├── scripts/                     # Reproducible study and data workflows
-│   ├── run_study1.py
-│   ├── run_experiments.py
+├── scripts/                       # Data and experiment workflows
 │   ├── audit_dataset.py
-│   └── supporting preparation scripts
+│   ├── build_annotation_pool.py
+│   ├── evaluate_extraction.py
+│   ├── fetch_minilm.py
+│   ├── prepare_vanetik.py
+│   ├── run_experiments.py
+│   ├── run_study1.py
+│   └── run_study1_posthoc.py
 │
-├── notebooks/                   # Exploratory and study notebooks
+├── notebooks/                     # Exploratory and study notebooks
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_resume_parsing.ipynb
+│   ├── 03_skill_extraction.ipynb
+│   ├── 04_tfidf_baseline.ipynb
+│   ├── 05_sbert_similarity.ipynb
+│   ├── 06_statistical_testing.ipynb
+│   ├── 07_model_training.ipynb
+│   ├── 08_shap_analysis.ipynb
+│   └── 09_study1_results.ipynb
 │
-├── results/                     # Generated and reported study outputs
+├── results/                       # Outputs and research evidence
 │   ├── figures/
 │   ├── metrics/
 │   └── tables/
 │
-├── data/                        # Data assets and controlled data locations
+├── data/                          # Data workspace and reference assets
+│   ├── raw/
+│   ├── interim/
+│   ├── processed/
+│   ├── annotations/
 │   └── skills/
 │
-├── models/                      # Model artefact location (weights not committed)
+├── models/                        # Model artefact location
 │
-└── tests/                       # Automated tests and test fixtures
+└── tests/                         # Quality assurance
     ├── fixtures/
+    ├── test_minilm_reference.py
     ├── test_pipeline.py
     ├── test_product.py
     └── test_ui.py
