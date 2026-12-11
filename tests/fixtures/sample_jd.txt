@@ -1,0 +1,15 @@
+Junior Data Analyst
+About us
+We are an award-winning retail company with stores across the region. We offer flexible hours and health insurance.
+Responsibilities
+Build and maintain dashboards that track sales and inventory performance.
+Analyse large datasets to identify trends and present insights to stakeholders.
+Requirements
+Bachelor's degree in Statistics, Computer Science or a related field.
+1+ years of experience in data analysis.
+Strong SQL skills and experience with Python for data cleaning.
+Experience with Power BI or Tableau.
+Excellent communication skills and attention to detail.
+Nice to have
+Experience with Airflow or dbt is a plus.
+Familiarity with A/B testing.

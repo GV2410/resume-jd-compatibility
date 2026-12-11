@@ -1,0 +1,176 @@
+canonical,category,aliases
+Python,technical,python;python3
+Java,technical,java;core java;java 8;java ee
+JavaScript,technical,javascript;js;ecmascript;es6
+TypeScript,technical,typescript
+C++,technical,c++;cpp
+C#,technical,c#;c sharp;csharp
+C,technical,cs:C
+R,technical,cs:R;r programming;rstudio;tidyverse;ggplot2
+Go,technical,golang;go programming;cs:Go (Golang)
+Scala,technical,scala
+Kotlin,technical,kotlin
+Swift,technical,cs:Swift
+Rust,technical,cs:Rust
+PHP,technical,php
+Ruby,technical,cs:Ruby;ruby on rails;rails
+MATLAB,technical,matlab
+SAS,tool,cs:SAS;sas programming
+SQL,technical,sql;structured query language
+PL/SQL,technical,pl/sql;plsql
+T-SQL,technical,t-sql;tsql
+Shell Scripting,technical,bash;shell scripting;shell script;unix shell
+PowerShell,technical,powershell
+VBA,technical,vba;visual basic for applications;excel macros
+HTML,technical,html;html5
+CSS,technical,css;css3
+Artificial Intelligence,technical,artificial intelligence;cs:AI
+Machine Learning,technical,machine learning;cs:ML;machine-learning
+Deep Learning,technical,deep learning;neural networks;neural network
+Natural Language Processing,technical,natural language processing;nlp;text mining;text analytics
+Computer Vision,technical,computer vision;image processing
+Large Language Models,technical,large language models;large language model;llm;llms
+Generative AI,technical,generative ai;genai;gen ai
+Reinforcement Learning,technical,reinforcement learning
+Statistics,technical,statistics;statistical analysis;statistical modeling;statistical modelling;inferential statistics
+Hypothesis Testing,technical,hypothesis testing;significance testing;t-test;chi-square
+Regression Analysis,technical,regression analysis;linear regression;logistic regression;regression models
+Time Series Analysis,technical,time series;time-series;time series analysis
+Forecasting,domain,forecasting;demand forecasting;financial forecasting
+A/B Testing,technical,a/b testing;ab testing;split testing;a/b tests
+Data Analysis,technical,data analysis;data analytics;analyzing data;analysing data
+Data Visualization,technical,data visualization;data visualisation;dashboards;dashboarding;data storytelling
+Data Cleaning,technical,data cleaning;data wrangling;data preprocessing;data cleansing
+Feature Engineering,technical,feature engineering;feature selection
+Predictive Modeling,technical,predictive modeling;predictive modelling;predictive analytics;predictive models
+Big Data,technical,big data
+ETL,technical,etl;elt;data pipelines;data pipeline
+Data Warehousing,technical,data warehousing;data warehouse;data warehouses
+Data Modeling,technical,data modeling;data modelling;dimensional modeling
+Data Engineering,technical,data engineering
+MLOps,technical,mlops;model deployment;model monitoring
+pandas,tool,pandas
+NumPy,tool,numpy
+scikit-learn,tool,scikit-learn;sklearn;scikit learn
+TensorFlow,tool,tensorflow
+PyTorch,tool,pytorch
+Keras,tool,keras
+XGBoost,tool,xgboost;lightgbm;catboost
+spaCy,tool,spacy
+NLTK,tool,nltk
+Hugging Face,tool,hugging face;huggingface
+OpenCV,tool,opencv
+Matplotlib,tool,matplotlib
+Seaborn,tool,seaborn
+Plotly,tool,plotly
+SciPy,tool,scipy
+statsmodels,tool,statsmodels
+Jupyter,tool,jupyter;jupyter notebook;jupyter notebooks
+Apache Spark,tool,apache spark;pyspark;cs:Spark;spark sql
+Hadoop,tool,hadoop;hdfs;mapreduce
+Hive,tool,cs:Hive;apache hive
+Kafka,tool,kafka;apache kafka
+Airflow,tool,airflow;apache airflow
+dbt,tool,cs:dbt
+Tableau,tool,tableau
+Power BI,tool,power bi;powerbi
+Looker,tool,cs:Looker
+Excel,tool,cs:Excel;ms excel;microsoft excel;advanced excel;vlookup;vlookups;pivot tables;pivot table
+Google Sheets,tool,google sheets
+SPSS,tool,spss
+Stata,tool,stata
+Alteryx,tool,alteryx
+Snowflake,tool,cs:Snowflake
+BigQuery,tool,bigquery;big query
+Redshift,tool,redshift
+Databricks,tool,databricks
+MySQL,technical,mysql
+PostgreSQL,technical,postgresql;postgres
+MongoDB,technical,mongodb;mongo db
+Oracle Database,technical,oracle database;oracle db;oracle sql
+SQL Server,technical,sql server;ms sql;mssql
+SQLite,technical,sqlite
+Redis,technical,redis
+Cassandra,technical,cs:Cassandra
+Elasticsearch,technical,elasticsearch;elastic search
+NoSQL,technical,nosql
+AWS,technical,aws;amazon web services;ec2;s3 buckets;aws lambda
+Azure,technical,azure;microsoft azure
+Google Cloud,technical,gcp;google cloud;google cloud platform
+Docker,technical,docker;containerization;containerisation
+Kubernetes,technical,kubernetes;k8s
+Terraform,technical,terraform
+Jenkins,tool,jenkins
+CI/CD,technical,ci/cd;continuous integration;continuous delivery;continuous deployment
+Version Control (Git),tool,git;github;gitlab;bitbucket;version control;svn
+Linux,technical,linux;unix
+Ansible,tool,ansible
+React,technical,cs:React;react.js;reactjs;react native
+Angular,technical,cs:Angular;angularjs
+Vue.js,technical,vue.js;vuejs;cs:Vue
+Node.js,technical,node.js;nodejs
+Express.js,technical,express.js;expressjs
+Django,technical,django
+Flask,technical,cs:Flask
+FastAPI,technical,fastapi
+Spring Boot,technical,spring boot;spring framework
+.NET,technical,.net;dotnet;asp.net
+REST APIs,technical,cs:REST;rest api;rest apis;restful;restful apis;web services
+GraphQL,technical,graphql
+Microservices,technical,microservices;microservice architecture
+JSON,technical,json
+XML,technical,xml
+jQuery,technical,jquery
+Streamlit,tool,streamlit
+Agile,domain,agile;agile methodology;agile methodologies
+Scrum,domain,scrum;sprint planning
+JIRA,tool,jira
+Unit Testing,technical,unit testing;unit tests;pytest;junit;test-driven development;tdd
+Object-Oriented Programming,technical,object-oriented programming;object oriented programming;oop;object-oriented design
+Data Structures and Algorithms,technical,data structures;algorithms;dsa
+System Design,technical,system design;software architecture;distributed systems
+SDLC,domain,sdlc;software development life cycle;software development lifecycle
+Software Testing,technical,cs:QA;quality assurance;software testing;manual testing;test cases;automation testing;stlc
+Selenium,tool,selenium
+Salesforce,tool,salesforce
+SAP,tool,cs:SAP;sap erp
+ERP Systems,tool,erp;erp systems
+CRM Systems,tool,crm;crm systems
+Cybersecurity,technical,cybersecurity;cyber security;information security;infosec
+Networking,technical,networking;tcp/ip;network administration;routing protocols
+Accounting,domain,accounting;bookkeeping;general ledger
+Financial Analysis,domain,financial analysis;financial statement analysis;financial modeling;financial modelling;financial reporting
+Account Reconciliation,domain,account reconciliation;reconciliation;reconciliations;bank reconciliation
+GAAP,domain,gaap;ifrs
+Taxation,domain,tax compliance;tax preparation;taxation;tax returns;sales tax
+Budgeting,domain,budgeting;budget management;budget planning
+Auditing,domain,audit;auditing;internal audit
+QuickBooks,tool,quickbooks
+Payroll,domain,payroll
+Accounts Payable,domain,accounts payable
+Accounts Receivable,domain,accounts receivable
+Project Management,domain,project management;pmp;project planning
+Business Analysis,domain,business analysis;requirements gathering;requirement analysis;requirements analysis
+Stakeholder Management,soft,stakeholder management;stakeholder engagement
+Product Management,domain,product management;product roadmap
+Digital Marketing,domain,digital marketing;social media marketing;email marketing
+SEO,domain,seo;search engine optimization;search engine optimisation
+Sales,domain,b2b sales;inside sales;field sales;sales experience;sales skills;business development;sales targets;sales quotas
+Customer Service,domain,customer service;customer support;client service;customer experience
+Operations Management,domain,operations management
+Supply Chain Management,domain,supply chain;supply chain management;logistics
+Inventory Management,domain,inventory management;inventory control
+Communication,soft,communication;communication skills;verbal communication;written communication;oral communication;communicator
+Teamwork,soft,teamwork;team player;collaboration;collaborative;cross-functional
+Leadership,soft,leadership;team leadership;leading teams;people management
+Problem Solving,soft,problem solving;problem-solving;problem solver
+Critical Thinking,soft,critical thinking;analytical thinking;analytical skills;analytical reasoning
+Time Management,soft,time management;prioritization;prioritisation;multitasking
+Attention to Detail,soft,attention to detail;detail-oriented;detail oriented
+Adaptability,soft,adaptability;adaptable
+Presentation Skills,soft,presentation skills;presentations;public speaking;presenting to
+Negotiation,soft,negotiation;negotiating
+Mentoring,soft,mentoring;coaching;mentorship
+Creativity,soft,creativity;creative thinking
+Self-Motivation,soft,self-motivated;self-starter;self motivated
+Organizational Skills,soft,organizational skills;organisational skills;well organized;highly organized

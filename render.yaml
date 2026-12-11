@@ -1,0 +1,20 @@
+# One-click deploy on Render (https://render.com). Fly.io and Railway take the same Dockerfile.
+services:
+  - type: web
+    name: cv-compatibility
+    runtime: docker
+    plan: starter               # 512 MB is enough; the encoder needs ~150 MB resident
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: CHECKOUT_URL_PRO
+        sync: false
+      - key: CHECKOUT_URL_CAREER
+        sync: false
+    disk:                        # keeps usage counters and the API cache across restarts
+      name: state
+      mountPath: /app/data
+      sizeGB: 1

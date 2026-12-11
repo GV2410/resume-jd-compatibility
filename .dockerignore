@@ -1,0 +1,17 @@
+data/raw
+data/interim
+data/processed
+data/annotations
+data/cache
+data/usage
+models/minilm
+models/*.joblib
+results
+notebooks
+paper
+tests
+docs
+.git
+__pycache__
+*.pyc
+.pytest_cache
