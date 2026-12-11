@@ -50,10 +50,14 @@ dropped.
 **Reference ranking.** Per CV, the mean of the two annotators' ranks. Relevance
 for ranking metrics = −(mean rank).
 
-**Unit of analysis.** The CV. Every metric is computed within a CV (5 vacancies)
-and averaged over the 30 CVs. CIs are percentile bootstrap over CVs (2,000
-resamples, seed 42). Results are conditional on these 5 vacancies; with only 5
-vacancies, generalisation to other vacancies is not claimed.
+**Unit of analysis.** The CV. Consensus-based rank-correlation metrics are
+computed within each CV (5 vacancies) and averaged over the 29 CVs with a
+non-constant consensus ranking. CV 5 is excluded from these correlations because
+the annotators' exactly opposite rankings produce a constant mean-rank vector.
+The alternative label-reading sensitivity analysis retains 30 CVs. CIs are
+percentile bootstrap over the applicable CVs (2,000 resamples, seed 42). Results
+are conditional on these 5 vacancies; with only 5 vacancies, generalisation to
+other vacancies is not claimed.
 
 **Scorers compared (all unsupervised, pre-specified).**
 
@@ -96,7 +100,11 @@ paired cluster bootstrap over CVs).**
 All other comparisons are exploratory and labelled as such.
 
 **Supervised models (RQ4, exploratory given n = 150 pairs).**
-Binary target: consensus mean rank ≤ 2 (the vacancy is among the humans' top two).
+The supervised binary task retains all 30 annotated CVs and 150 CV–vacancy
+pairs: CV 5's constant consensus ranking still defines valid top-two labels
+(all five vacancies are non-top-two), even though that CV cannot contribute to
+within-CV rank correlation. Binary target: consensus mean rank ≤ 2 (the vacancy
+is among the humans' top two).
 Feature sets M0–M4 as defined in `src/models.py`. Doubly held-out prediction:
 for each of 5 CV folds and each vacancy *v*, the model is trained on pairs whose
 CV is outside the fold **and** whose vacancy is not *v*, then predicts the fold's
