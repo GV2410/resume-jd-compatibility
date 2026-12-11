@@ -1,0 +1,20 @@
+Priya Sharma
+priya.sharma@example.com | +91 98765 43210 | linkedin.com/in/priya-example
+Professional Summary
+Final-year B.Sc. Data Science student with 1+ years of internship experience in data analysis and reporting.
+Education
+B.Sc. Data Science, Example University, 2023 - 2026
+Experience
+Data Analyst Intern, Acme Retail Analytics, Jun 2024 - Present
+Built Power BI dashboards tracking weekly sales for 40 stores, used by the regional operations team.
+Cleaned and merged transaction data with Python and pandas, reducing report preparation time by 30%.
+Wrote SQL queries against a PostgreSQL warehouse to answer ad-hoc questions from managers.
+Research Assistant, Example University Statistics Lab, Jan 2024 - May 2024
+Ran hypothesis tests and regression analysis in R for a survey of 1,200 students.
+Projects
+Customer churn prediction: trained logistic regression and random forest models with scikit-learn; reached 0.81 ROC-AUC on a held-out set.
+Presented findings to faculty and peers.
+Skills
+Python, SQL, Excel, Power BI, pandas, scikit-learn, R, Tableau, communication, teamwork
+Certifications
+Google Data Analytics Certificate

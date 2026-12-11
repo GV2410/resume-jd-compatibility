@@ -1,0 +1,77 @@
+{
+  "run_date": "2026-09-22",
+  "runtime_seconds": 145.6,
+  "n_cvs_annotated": 30,
+  "n_vacancies": 5,
+  "n_pairs": 150,
+  "top2_share": 0.54,
+  "human_ceiling_rho": {
+    "est": 0.18463225093759103,
+    "lo": 0.0052232584475283275,
+    "hi": 0.3712166528226547
+  },
+  "shap_rank_stability": 0.7408771929824561,
+  "diagnostics": {
+    "cv_tokens_median": 516.0,
+    "cv_tokens_max": 1182,
+    "cv_share_over_256": 0.9230769230769231,
+    "vacancy_tokens": [
+      1092,
+      697,
+      415,
+      753,
+      446
+    ],
+    "vacancy_share_over_256": 1.0,
+    "cv_share_experience_section_found": 0.6923076923076923,
+    "cv_share_education_section_found": 0.7538461538461538,
+    "cv_share_skills_section_found": 0.5384615384615384,
+    "cv_median_skills_extracted": 15.0,
+    "cv_share_experience_estimated": 0.6307692307692307,
+    "vacancy_requirement_units": [
+      6,
+      11,
+      7,
+      6,
+      5
+    ],
+    "vacancy_n_skills": [
+      16,
+      17,
+      5,
+      19,
+      8
+    ],
+    "vacancy_n_required_skills": [
+      5,
+      10,
+      5,
+      15,
+      3
+    ],
+    "vacancy_min_years": [
+      5.0,
+      3.0,
+      null,
+      3.0,
+      null
+    ],
+    "vacancy_degree_level": [
+      1,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "seed": 42,
+    "n_bootstrap": 2000,
+    "reference_date": "2023-06-01"
+  }
+}
