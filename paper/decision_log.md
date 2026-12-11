@@ -88,3 +88,16 @@ vocabulary would silently drop terms from JDs in other domains.
   canonical skills; the JD parser left 57–71% (not 57–68%) of vacancy sentences
   unassigned; the explanation of the negative required-skill-coverage result was
   corrected to the per-vacancy means (V1 0.11, V5 0.48).
+
+## D7 — 2026-12-11 — Interpretive qualification of the vacancy prior
+
+The Study 1 vacancy prior is computed from human rankings on the other CVs. It
+contains no CV content for the CV being scored, but it is not independent of the
+human reference labels and is not available as a deployable matching method.
+It is retained as a diagnostic control for stable vacancy-level preference.
+Accordingly, its higher agreement shows that the content-based scorers did not
+add ranking agreement beyond this diagnostic on the fixed five-vacancy dataset;
+it does not prove that resume-specific fit is absent, nor does failing to beat the
+prior establish that no such signal exists. This qualification changes no scores,
+models, hypotheses, bootstrap procedure or confirmatory tests. The vacancy-
+adjusted analysis remains explicitly post hoc and exploratory.

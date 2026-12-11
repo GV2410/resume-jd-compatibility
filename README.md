@@ -178,17 +178,23 @@ The supervised model is retained as a research artefact; it should not be presen
 
 ## Project status
 
+**Current stage: Study 1 implemented and analysed; broader validation remains in progress.**
+
 - [x] Research design and decision log
 - [x] Core parsing, extraction and matching modules
 - [x] Streamlit application structure
-- [x] Study 1 analysis artefacts
-- [x] Research manuscript draft
-- [x] Automated test suite authored
-- [ ] Re-run all experiments from a clean environment
-- [ ] Verify end-to-end setup and deployment
-- [ ] Complete further studies and independent validation
+- [x] Study 1 analysis artefacts and reported figures
+- [x] Study 1 manuscript draft (Markdown is the canonical, current version)
+- [x] Automated test suite — latest GitHub Actions run passed
+- [ ] Regenerate and verify the Word manuscript against the current Markdown draft
+- [ ] Re-run the complete Study 1 workflow from a clean environment and archive the reproduction log
+- [ ] Verify end-to-end application setup and deployment in a clean environment
+- [ ] Complete Study 2 extraction/requirement annotations and Study 4 usability evaluation
+- [ ] Complete the third-party benchmark audit and independent validation
 
-The checked-in outputs are the reported artefacts; a clean, end-to-end reproduction should be completed before claiming full reproducibility.
+The checked-in Study 1 outputs are the results currently reported in the manuscript. A passing software test suite is not the same as reproducing every experiment. Until the clean reproduction and pending studies are complete, this project should be described as a research prototype with a completed initial evaluation—not as a fully validated or publication-ready system.
+
+**Manuscript note:** paper/paper_draft.md is the source of truth for the current text. The checked-in paper/paper_draft.docx has not yet been regenerated from the latest revisions and should be treated as an older snapshot.
 
 ## Responsible use and limitations
 
@@ -205,5 +211,7 @@ This is an academic research project developed in a group setting. Contributions
 <div align="center">
 
 **Built to question the score, not just calculate it.**
+
+*Every score should have evidence behind it. Every recommendation should respect what a person has genuinely done. And every limitation should be visible.*
 
 </div>
