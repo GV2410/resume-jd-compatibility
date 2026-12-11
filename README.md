@@ -1,217 +1,154 @@
 <div align="center">
 
-# Resume–JD Compatibility Research
+# Resume–JD Compatibility
 
-**An evidence-first study of resume and job-description matching**
+### Evidence-first resume analysis, backed by a leakage-aware research study
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Research](https://img.shields.io/badge/Focus-Research%20%26%20Evaluation-5B6EAE)](#research-overview)
-[![Status](https://img.shields.io/badge/Status-Research%20Project-287D65)](#project-status)
+**Can a resume–job description score be trusted—and what evidence is it actually using?**
 
-*Can a resume–job description compatibility score be trusted—and does semantic matching actually improve it?*
+[![Tests](https://github.com/GV2410/resume-jd-compatibility/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/GV2410/resume-jd-compatibility/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Research%20prototype-2C5364)
+
+[**Read the case study**](docs/CASE_STUDY.md) · [Research design](paper/00_research_design.md) · [Model evaluation](docs/MODEL_AND_TRAINING.md) · [Product documentation](docs/PRODUCT_DOCUMENTATION.md)
 
 </div>
 
 ---
 
-## Project at a glance
+## The idea
 
-This project studies how accurately automated systems can assess the compatibility between a candidate's resume and a job description. It compares lexical and semantic approaches, examines agreement with human judgements, and investigates how data splitting, vacancy-level information and text truncation can affect evaluation.
+Most resume–job description tools return a match score and ask users to trust it. This project takes a different approach: **show which requirement is supported by which line of the resume, explain the evidence, and make limitations visible.**
 
-The goal is not simply to produce a high matching score. It is to understand what that score represents, where it can fail, and how the result can be communicated transparently.
+It combines a research evaluation with a Streamlit workbench for job seekers. The system parses a resume and a job description, separates required from preferred criteria, surfaces evidence and gaps, and lets a candidate test truthful edits without generating claims on their behalf.
 
-## Research overview
+> **Not an ATS simulator. Not a hiring predictor.** It is a research prototype for evidence-led resume analysis and candidate decision support.
 
-| Area | What this project covers |
+## The research in one view
+
+Study 1 re-analysed public human rankings for **30 CVs × 5 software-developer vacancies** (150 pairs), with two annotators. Twelve unsupervised scorers and a supervised relevance model were evaluated with attention to the crossed CV–vacancy structure.
+
+| What we tested | What the evidence showed |
 |---|---|
-| Problem | Reliability and validity of automated resume–JD matching |
-| Methods | Keyword/lexical matching, TF-IDF and semantic similarity |
-| Evaluation | Scorer agreement, ranking behaviour and leakage-aware validation |
-| Explainability | Skill evidence, match gaps and transparent recommendations |
-| Product | A Streamlit workbench for exploring resume–JD compatibility |
-| Research output | Study design, analysis, figures, metrics and manuscript |
+| Vacancy preference vs resume content | A diagnostic vacancy-only prior reached mean within-CV Spearman ρ = **0.55** (95% CI 0.45–0.64); the best content-based scorer, TF-IDF, reached **0.33** (0.19–0.47). |
+| Long-document semantic matching | 92.3% of CVs and all vacancies exceeded MiniLM's 256-token limit. Truncated whole-document SBERT reached **−0.44**; chunking improved it to **0.21**. |
+| Supervised model generalisation | M4 logistic regression AUC fell from **0.63** under random pairs to **0.41** when both CV and vacancy were held out. The model is not deployed. |
+| Human reference quality | Annotator agreement was modest: mean within-CV Spearman ρ = **0.18** (95% CI 0.01–0.37). |
 
-## Repository structure
+These results are conditional on a small set of five vacancies. They do not establish general performance across occupations or labour markets. The detailed analysis, confidence intervals, and limitations are in the [case study](docs/CASE_STUDY.md) and [manuscript](paper/paper_draft.md).
 
-The repository is grouped by the role each part plays in the research workflow.
+### Selected research visuals
 
-```text
-resume-jd-compatibility/
-│
-├── README.md
-├── LICENSE
-├── requirements.txt
-├── requirements-lock.txt
-├── Dockerfile
-├── render.yaml
-├── .gitignore
-├── .dockerignore
-│
-├── .github/
-│   └── workflows/
-│       └── tests.yml              # Automated test workflow
-│
-├── .streamlit/
-│   ├── config.toml                # Streamlit configuration
-│   └── secrets.toml.example       # Example secrets configuration
-│
-├── paper/                         # Research and methodology
-│   ├── 00_research_design.md
-│   ├── annotation_guidelines.md
-│   ├── decision_log.md
-│   ├── paper_draft.md
-│   └── paper_draft.docx
-│
-├── docs/                          # Product and technical documentation
-│   ├── DESIGN_DIRECTION.md
-│   ├── MODEL_AND_TRAINING.md
-│   ├── PRODUCT_DOCUMENTATION.md
-│   ├── UX_AUDIT.md
-│   └── archive/
-│
-├── src/                           # Core implementation
-│   ├── parsing and preprocessing
-│   ├── skill extraction and normalization
-│   ├── matching, evaluation and explainability
-│   └── reporting and recommendations
-│
-├── app/                           # Streamlit application
-│   ├── app.py
-│   ├── components.py
-│   ├── tokens.py
-│   └── views.py
-│
-├── scripts/                       # Data and experiment workflows
-│   ├── audit_dataset.py
-│   ├── build_annotation_pool.py
-│   ├── evaluate_extraction.py
-│   ├── fetch_minilm.py
-│   ├── prepare_vanetik.py
-│   ├── run_experiments.py
-│   ├── run_study1.py
-│   └── run_study1_posthoc.py
-│
-├── notebooks/                     # Exploratory and study notebooks
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_resume_parsing.ipynb
-│   ├── 03_skill_extraction.ipynb
-│   ├── 04_tfidf_baseline.ipynb
-│   ├── 05_sbert_similarity.ipynb
-│   ├── 06_statistical_testing.ipynb
-│   ├── 07_model_training.ipynb
-│   ├── 08_shap_analysis.ipynb
-│   └── 09_study1_results.ipynb
-│
-├── results/                       # Outputs and research evidence
-│   ├── figures/
-│   ├── metrics/
-│   └── tables/
-│
-├── data/                          # Data workspace and reference assets
-│   ├── raw/
-│   ├── interim/
-│   ├── processed/
-│   ├── annotations/
-│   └── skills/
-│
-├── models/                        # Model artefact location
-│
-└── tests/                         # Quality assurance
-    ├── fixtures/
-    ├── test_minilm_reference.py
-    ├── test_pipeline.py
-    ├── test_product.py
-    └── test_ui.py
-```
+**Scorer agreement with human rankings**
 
-## How the work is separated
+![Scorer correlation results](results/figures/fig_scorer_correlation.png)
 
-### 01 — Research and methodology
-The `paper/` directory contains the research design, manuscript, annotation guidance and decision log. The `docs/` directory explains the product, model and design decisions.
+**Why truncation matters**
 
-### 02 — Implementation
-The `src/` directory contains reusable Python logic. The `app/` directory contains the Streamlit interface. The `scripts/` directory contains commands used to prepare data, audit inputs and run studies.
+![Document token-length diagnostics](results/figures/fig_token_lengths.png)
 
-### 03 — Experiments and evidence
-The `notebooks/` directory contains exploratory analysis. The `results/` directory stores reported figures, tables and metrics. The `data/` directory contains small project-owned reference assets and locations for data that is obtained separately.
+**Supervised model evaluation**
 
-### 04 — Quality assurance
-The `tests/` directory contains automated checks and sample fixtures. Test results should be reported with the Python version and dependency environment used.
+![Supervised ROC and precision-recall curves](results/figures/fig_supervised_roc_pr.png)
 
-## Getting started
+## What the application does
 
-Use Python 3.11 or a compatible version supported by the dependencies.
+| Workspace | What a candidate can do |
+|---|---|
+| **Setup** | Upload a PDF/DOCX resume and provide a job description; review extracted text and parsing warnings |
+| **Overview** | Inspect an overall component indicator, strongest evidence, and priority gaps |
+| **Requirements** | See each job requirement alongside the strongest supporting resume sentence |
+| **Skills** | Review skills as *Evidenced*, *Named only*, or *Absent* |
+| **Workbench** | Test a drafted resume line against requirements and see what it adds |
+| **Compare ads** | Compare how one resume's evidence aligns with analysed postings |
+| **Report** | Export the analysis as a PDF |
 
-```bash
+### The distinctive feature: a truthful line workbench
+
+Instead of generating replacement bullet points, the workbench measures a candidate's own draft:
+
+- **Leverage:** how many requirements a resume line is the strongest evidence for.
+- **Dead weight:** lines that support no requirement for the selected posting.
+- **Draft impact:** whether a proposed line improves evidence for a requirement.
+- **Truthfulness warning:** flags a draft that introduces a skill not otherwise evidenced in the resume.
+
+## How it works
+
+~~~mermaid
+flowchart LR
+    A[Resume PDF/DOCX] --> B[Extract, mask PII, detect sections]
+    C[Job description] --> D[Parse and classify requirements]
+    B --> E[Resume profile and skill evidence]
+    D --> F[Required and preferred criteria]
+    E --> G[Lexical + semantic features]
+    F --> G
+    G --> H[Requirement-to-sentence matching]
+    H --> I[Indicator, evidence, gaps]
+    I --> J[Truthful edit workbench]
+    J --> K[PDF report]
+~~~
+
+The shared pipeline powers both the interface and research workflow. Resume text is processed in the application server process; CV text is not sent to a third-party service for analysis. The semantic encoder is the pretrained all-MiniLM-L6-v2 model, used without fine-tuning. The supervised model trained for Study 1 is deliberately excluded from the product because it failed the doubly held-out evaluation.
+
+## Technology
+
+- **Application:** Python, Streamlit
+- **Document processing:** pdfplumber, python-docx
+- **Matching:** TF-IDF / lexical features, all-MiniLM-L6-v2, ONNX Runtime
+- **Modelling & evaluation:** scikit-learn, statsmodels, SHAP
+- **Reporting & quality:** Matplotlib, ReportLab, pytest
+- **Deployment configuration:** Docker, Render
+
+## Run locally
+
+~~~bash
 git clone https://github.com/GV2410/resume-jd-compatibility.git
 cd resume-jd-compatibility
 
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
+# Windows
+.venv\\Scripts\\activate
+# macOS / Linux
 source .venv/bin/activate
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
+python scripts/fetch_minilm.py
 streamlit run app/app.py
-```
+~~~
 
-Run the tests:
+Run tests:
 
-```bash
-python -m pytest tests -q
-```
+~~~bash
+python -m pytest -q
+~~~
 
-Some research datasets and model weights are retrieved through the project's preparation scripts rather than stored in Git. Follow the relevant script instructions and source/licence terms before running a full experiment.
+Reproduce Study 1:
 
-## Research results and interpretation
+~~~bash
+python scripts/prepare_vanetik.py
+python scripts/run_study1.py
+python scripts/run_study1_posthoc.py
+~~~
 
-The repository includes Study 1 summary tables, metrics and figures. Reported results should be interpreted in the context of the study's sampling, annotation and split design. A high score from a random split is not sufficient evidence of generalisation when resumes or vacancies can overlap across folds.
+## Limitations and current status
 
-The supervised model is retained as a research artefact; it should not be presented as a production-ready predictor unless subsequent validation supports that claim.
+- Study 1 uses 30 annotated CVs and five vacancies; conclusions are conditional on this dataset.
+- Human agreement is weak, so the reference rankings are noisy.
+- Skill extraction still needs a gold-standard precision/recall evaluation.
+- Requirement-strength thresholds (0.45 / 0.60) are provisional.
+- The planned usability study and broader benchmark validation are pending.
+- The supervised model is not deployed; the product uses a transparent component indicator.
 
-## Project status
-
-**Current stage: Study 1 implemented and analysed; broader validation remains in progress.**
-
-- [x] Research design and decision log
-- [x] Core parsing, extraction and matching modules
-- [x] Streamlit application structure
-- [x] Study 1 analysis artefacts and reported figures
-- [x] Study 1 manuscript draft (Markdown is the canonical, current version)
-- [x] Automated test suite — latest GitHub Actions run passed
-- [ ] Regenerate and verify the Word manuscript against the current Markdown draft
-- [ ] Re-run the complete Study 1 workflow from a clean environment and archive the reproduction log
-- [ ] Verify end-to-end application setup and deployment in a clean environment
-- [ ] Complete Study 2 extraction/requirement annotations and Study 4 usability evaluation
-- [ ] Complete the third-party benchmark audit and independent validation
-
-The checked-in Study 1 outputs are the results currently reported in the manuscript. A passing software test suite is not the same as reproducing every experiment. Until the clean reproduction and pending studies are complete, this project should be described as a research prototype with a completed initial evaluation—not as a fully validated or publication-ready system.
-
-**Manuscript note:** paper/paper_draft.md is the source of truth for the current text. The checked-in paper/paper_draft.docx has not yet been regenerated from the latest revisions and should be treated as an older snapshot.
-
-## Responsible use and limitations
-
-This tool is intended for research and decision support. A compatibility score is not a measure of a person's potential, employability or overall merit. It can reflect omissions in a resume, limitations in the job description, taxonomy coverage and model assumptions. It should not be used as the sole basis for screening or rejecting candidates.
-
-Do not commit personal resumes, identifiable applicant information, private annotations, API keys, deployment secrets or third-party datasets unless their use and redistribution are explicitly permitted.
-
-## Acknowledgements and contributions
-
-This is an academic research project developed in a group setting. Contributions, authorship and institutional details should be read from the research manuscript. The repository should not imply sole authorship of collaborative work.
+The project is a **research prototype with an initial evaluation**, not a validated employment-screening system. A compatibility indicator is not a measure of a person's potential, employability, or overall merit.
 
 ---
 
 <div align="center">
 
-**Built to question the score, not just calculate it.**
+[**Full case study →**](docs/CASE_STUDY.md)
 
-*Every score should have evidence behind it. Every recommendation should respect what a person has genuinely done. And every limitation should be visible.*
+*Built to question the score, not just calculate it.*
 
 </div>
